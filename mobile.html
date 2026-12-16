@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>GEIGER CUBE — mobile</title>
+	<script>
+		// on a real phone open the site itself (touch rule is detected there automatically)
+		if (window.matchMedia('(hover: none) and (pointer: coarse)').matches && window.innerWidth < 600) location.replace('index.html');
+	</script>
+	<style>
+		html, body { margin: 0; height: 100%; background: #fff; }
+		body { display: flex; align-items: center; justify-content: center; }
+		.phone { width: 390px; height: 844px; border: 1px solid #000; overflow: hidden; flex: none; }
+		.phone iframe { width: 390px; height: 844px; border: 0; display: block; }
+	</style>
+</head>
+<body>
+	<!-- iPhone viewport 390 × 844; ?touch = phone rule (rotation driven by scroll only) -->
+	<div class="phone"><iframe src="index.html?touch" title="GEIGER CUBE mobile"></iframe></div>
+</body>
+</html>

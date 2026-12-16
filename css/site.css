@@ -1,0 +1,306 @@
+/* GEIGER CUBE — website mockup (based on the structure of kbhg.ch)
+   Design presentation only. Text only, flat blocks instead of images. */
+
+:root {
+	/* layout values taken from kbhg.ch */
+	--nav-bar-height: 5.625rem;
+	--outer-padding-left: 5.625rem;
+	--outer-padding-right: 8.25rem;
+	--inner-padding-left: 2rem;
+
+	/* colours */
+	--c-bg: #D6D9CE;          /* page background of kbhg.ch */
+	--c-brand: #93C0EC;       /* Pantone 278 C as the announcement video shows it in the browser
+	                             (coded #88B7E9 in the video file; browsers show it lighter) */
+	--c-image: #A9ACA2;       /* flat block where a photo would be */
+	--c-tile: #C3C6BA;
+
+	/* logo (Logo.svg) */
+	--logo-height: 2.4rem;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+	font-family: "Theinhardt", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font-size: 16px;
+	color: #000;
+	background: var(--c-bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+h1 a, h2 a { text-decoration: none; }
+
+h1 { font-size: 3.3rem; font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; }
+h2 { font-size: 1.925rem; font-weight: 400; line-height: 1.2; margin-bottom: 1rem; }
+p  { font-size: 1.1rem; line-height: 1.45; margin-bottom: 1rem; }
+em { font-style: italic; }
+
+/* ---------------------------------------------------------------
+   HEADER: fixed bar at the bottom with the logo, menu opens upwards
+   --------------------------------------------------------------- */
+.site-header {
+	position: fixed;
+	left: var(--outer-padding-left);
+	right: 0;
+	bottom: 0;
+	z-index: 30;
+}
+
+.nav-menu {
+	position: absolute;
+	left: 0; right: 0;
+	bottom: var(--nav-bar-height);
+	height: 0;
+	overflow: hidden;
+	background: var(--c-brand);
+	transition: height 0.4s;
+}
+.site-header.open .nav-menu {
+	height: calc(100vh - var(--nav-bar-height));
+	overflow: auto;
+}
+.nav-menu-inner {
+	min-height: 100%;
+	padding: 1rem var(--outer-padding-right) 1.5rem var(--inner-padding-left);
+	display: flex;
+	flex-direction: column;
+}
+.nav-l1 { font-size: 3.3rem; line-height: 1.15; }
+.nav-l1 > .nav-title { cursor: pointer; display: inline-block; }
+.nav-l1 a, .nav-l2 a, .nav-m2 a { text-decoration: none; }
+.nav-l2-wrap { display: none; padding: 0.2rem 0 1rem 0; }
+.nav-l1.expanded .nav-l2-wrap { display: block; }
+.nav-l2 { font-size: 1.925rem; line-height: 1.3; padding-left: 2rem; }
+.nav-l2 a.current, .nav-l1 a.current { text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
+.nav-search { color: rgba(0,0,0,0.45); }
+.nav-menu2 { margin-top: 2rem; }
+.nav-m2 { font-size: 1.925rem; line-height: 1.3; }
+.nav-filler { flex: 1; min-height: 2rem; }
+.nav-address { font-size: 1.1rem; line-height: 1.4; }
+.nav-address p { margin: 0; }
+.nav-social { margin-top: 1rem; font-size: 1.1rem; display: flex; gap: 1.25rem; }
+
+.nav-bar {
+	position: relative;
+	height: var(--nav-bar-height);
+	background: var(--c-brand);
+	border-top: 2px solid #000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.nav-bar-left {
+	position: absolute;
+	left: var(--inner-padding-left);
+	top: 50%;
+	transform: translateY(-50%);
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	font-size: 1.5rem;
+}
+.nav-bar-left a { text-decoration: none; }
+.nav-bar-left .active { text-decoration: underline; text-underline-offset: 0.15em; }
+.nav-bar-left svg { width: 1.5rem; height: 1.5rem; display: block; }
+.nav-ham {
+	position: absolute;
+	right: 0;
+	top: 0; bottom: 0;
+	width: var(--outer-padding-right);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	background: none;
+	border: 0;
+}
+.nav-ham span, .nav-ham span::before, .nav-ham span::after {
+	display: block; width: 2.4rem; height: 3px; background: #000; position: relative; content: "";
+	transition: transform 0.3s, opacity 0.3s;
+}
+.nav-ham span::before { position: absolute; top: -0.7rem; }
+.nav-ham span::after  { position: absolute; top: 0.7rem; }
+.site-header.open .nav-ham span { background: transparent; }
+.site-header.open .nav-ham span::before { transform: translateY(0.7rem) rotate(45deg); }
+.site-header.open .nav-ham span::after  { transform: translateY(-0.7rem) rotate(-45deg); }
+
+/* ---------------------------------------------------------------
+   LOGO: Logo.svg inline. Each of C U B E is a <g class="gc-l">
+   that rotates around the centre of its own bounding box.
+   --------------------------------------------------------------- */
+.gc-logo {
+	display: block;
+	line-height: 0;
+	color: #000;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.gc-svg {
+	display: block;
+	height: var(--logo-height);
+	width: auto;
+	overflow: visible;
+	fill: currentColor;
+}
+.gc-l {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	/* transition (duration + easing) is set from js/logo.js */
+}
+
+/* ---------------------------------------------------------------
+   "Öffentliches Programm" tab on the right (as on kbhg.ch)
+   --------------------------------------------------------------- */
+.agenda-tab {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: var(--nav-bar-height);
+	width: var(--outer-padding-right);
+	z-index: 20;
+	pointer-events: none;
+}
+/* home: the big announcement logo needs the full width, so no side tab
+   ("Öffentliches Programm" stays in the menu) */
+body[data-page="home"] .agenda-tab { display: none; }
+.agenda-tab a {
+	pointer-events: auto;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) rotate(-90deg);
+	white-space: nowrap;
+	font-size: 1.6875rem;
+	padding: 0.35rem 1rem 0.15rem;
+	background: var(--c-bg);
+	text-decoration: none;
+}
+
+/* ---------------------------------------------------------------
+   HOME
+   --------------------------------------------------------------- */
+.home-hero {
+	position: relative;
+	height: calc(100vh - var(--nav-bar-height));
+	min-height: 28rem;
+	background: var(--c-image);
+	color: #fff;
+	overflow: hidden;
+}
+.home-hero .text-top {
+	position: absolute; top: 0; left: 0;
+	padding: 2rem var(--outer-padding-right) 0 var(--outer-padding-left);
+}
+.home-hero .text-bottom {
+	position: absolute; bottom: 0; left: 0;
+	padding: 0 var(--outer-padding-right) 2rem var(--outer-padding-left);
+}
+.home-hero h1 { font-size: 5rem; line-height: 1.05; margin-bottom: 1rem; }
+
+/* announcement: logo-transition video in the hero, on the same blue as the site.
+   Desktop (16:9): the video is scaled so the logo reaches --logo-margin (≈ 2 cm) from the
+   left edge of the screen. In the 16:9 file the logo spans 20.1 % – 81.0 % of the frame
+   width (measured over all frames), so 50% − margin = 0.299 × video width.
+   Only empty blue is cut off at the edges; the edges also fade out, so there is no seam. */
+.home-hero.is-announce {
+	--logo-margin: 5rem;
+	background: var(--c-brand); color: #000; container-type: size;
+}
+.hero-video {
+	position: absolute; top: 50%; left: 50%;
+	width: calc((50cqw - var(--logo-margin)) / 0.299);
+	height: calc((50cqw - var(--logo-margin)) / 0.299 * 9 / 16);
+	margin-left: calc((50cqw - var(--logo-margin)) / -0.299 / 2);
+	margin-top: calc((50cqw - var(--logo-margin)) / -0.299 * 9 / 32);
+	display: block;
+	object-fit: cover;
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+	mask-composite: intersect;
+}
+/* phone (portrait hero): 9:16 story video, full screen width = the biggest size at which
+   "GEIGER C U B E" still fits (≈1.9× the desktop scale). --video-scale-tall: 1 = full width */
+.home-hero.is-tall { --video-scale-tall: 1; }
+.home-hero.is-tall .hero-video {
+	width: calc(min(100cqw, 100cqh * 9 / 16) * var(--video-scale-tall));
+	height: calc(min(100cqh, 100cqw * 16 / 9) * var(--video-scale-tall));
+	top: 0; left: 0; right: 0; bottom: 0; margin: auto;
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 2%, #000 98%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+}
+.home-hero .text-top, .home-hero .text-bottom { z-index: 1; }
+.home-hero h2 { margin: 0; }
+
+.feature {
+	background: #fff;
+	border-top: 2px solid #000;
+}
+.feature-button {
+	height: var(--nav-bar-height);
+	display: flex;
+	align-items: center;
+	padding-left: var(--outer-padding-left);
+	font-size: 3.3rem;
+	position: relative;
+}
+.feature-button .arrow {
+	position: absolute; left: 0; width: var(--outer-padding-left); text-align: center;
+}
+.feature-list {
+	margin-left: var(--outer-padding-left);
+	padding: 2rem var(--outer-padding-right) 3rem 0;
+	border-top: 2px solid #000;
+}
+.feature-row { display: flex; align-items: flex-start; gap: 1rem; max-width: 1440px; }
+.feature-col { flex: 1; }
+.tile { padding-top: 56.25%; background: var(--c-tile); }
+
+.program {
+	padding: 3rem var(--outer-padding-right) calc(var(--nav-bar-height) + 3rem) calc(var(--outer-padding-left) + var(--inner-padding-left));
+}
+.program-inner { max-width: 960px; }
+.program h1 { margin-bottom: 2rem; }
+.program .month { text-align: center; margin: 2.5rem 0 1.5rem; }
+.program .date { font-size: 3.3rem; line-height: 1; margin: 2rem 0 0.5rem; }
+.program .title { font-weight: 700; margin-bottom: 0.5rem; }
+
+/* ---------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------- */
+@media (max-width: 1100px) {
+	:root { --outer-padding-left: 3rem; --outer-padding-right: 4.5rem; }
+}
+@media (max-width: 767px) {
+	:root {
+		--nav-bar-height: 4.5rem;
+		--outer-padding-left: 0rem;
+		--outer-padding-right: 1.25rem;
+		--inner-padding-left: 1.25rem;
+		--logo-height: 1.9rem;
+	}
+	.home-hero h1 { font-size: 2.7rem; }
+	.home-hero h2 { font-size: 1.5rem; }
+	.home-hero .text-top, .home-hero .text-bottom { padding-left: 1.25rem; }
+	.feature-button { font-size: 1.925rem; padding-left: 1.25rem; }
+	.feature-button .arrow { display: none; }
+	.feature-list { margin-left: 1.25rem; }
+	.feature-row { flex-direction: column; }
+	.feature-col { width: 100%; }
+	.nav-l1 { font-size: 2.4rem; }
+	.nav-l2, .nav-m2 { font-size: 1.5rem; }
+	.nav-bar-left { font-size: 1.1rem; gap: 0.6rem; }
+	.nav-bar-left svg { width: 1.2rem; height: 1.2rem; }
+	.nav-ham { width: 4rem; }
+	.nav-ham span, .nav-ham span::before, .nav-ham span::after { width: 1.8rem; }
+	.agenda-tab { width: 2.5rem; }
+	.agenda-tab a { font-size: 1.1rem; }
+	.program { padding-left: 1.25rem; padding-right: 3.5rem; }
+	h1 { font-size: 2.4rem; }
+}
+@media (max-width: 599px) {
+	/* only one word visible: GEIGER or CUBE (ticker in js/logo.js) */
+	:root { --logo-height: 2.1rem; }
+}
