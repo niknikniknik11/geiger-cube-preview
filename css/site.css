@@ -206,14 +206,16 @@ body[data-page="home"] .agenda-tab { display: none; }
    Only empty blue is cut off at the edges; the edges also fade out, so there is no seam. */
 .home-hero.is-announce {
 	--logo-margin: 5rem;
+	--video-scale: 0.9;       /* desktop: 1 = logo exactly at --logo-margin, 0.9 = 10 % smaller */
 	background: var(--c-brand); color: #000; container-type: size;
 }
 .hero-video {
+	--w: calc((50cqw - var(--logo-margin)) / 0.299 * var(--video-scale));
 	position: absolute; top: 50%; left: 50%;
-	width: calc((50cqw - var(--logo-margin)) / 0.299);
-	height: calc((50cqw - var(--logo-margin)) / 0.299 * 9 / 16);
-	margin-left: calc((50cqw - var(--logo-margin)) / -0.299 / 2);
-	margin-top: calc((50cqw - var(--logo-margin)) / -0.299 * 9 / 32);
+	width: var(--w);
+	height: calc(var(--w) * 9 / 16);
+	margin-left: calc(var(--w) / -2);
+	margin-top: calc(var(--w) * -9 / 32);
 	display: block;
 	object-fit: cover;
 	-webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
